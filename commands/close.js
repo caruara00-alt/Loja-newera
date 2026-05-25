@@ -11,17 +11,10 @@ module.exports = {
     const ticket = ticketQueries.findByChannel.get(interaction.channel.id);
 
     if (!ticket) {
-      return interaction.reply({
-        content: '❌ Este canal não é um ticket.',
-        ephemeral: true,
-      });
+      return interaction.reply({ content: '❌ Este canal não é um ticket.', ephemeral: true });
     }
-
     if (ticket.status === 'closed') {
-      return interaction.reply({
-        content: '❌ Este ticket já está fechado.',
-        ephemeral: true,
-      });
+      return interaction.reply({ content: '❌ Este ticket já está fechado.', ephemeral: true });
     }
 
     const isOwner = ticket.user_id === interaction.user.id;
@@ -48,7 +41,6 @@ module.exports = {
       const attachment = new AttachmentBuilder(result.htmlBuffer, {
         name: `transcript-ticket-${ticket.id}.html`,
       });
-
       try {
         const user = await interaction.client.users.fetch(ticket.user_id);
         await user.send({

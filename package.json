@@ -1,11 +1,11 @@
 {
-  "name": "loja-newera-bot",
+  "name": "real-community-bot",
   "version": "1.0.0",
-  "description": "Bot de Discord para Loja New Era - Sistema de tickets, vendas e suporte",
-  "main": "src/index.js",
+  "description": "Bot de Discord - REAL COMMUNITY - Sistema de tickets, vendas e suporte",
+  "main": "index.js",
   "scripts": {
-    "start": "node src/index.js",
-    "deploy-commands": "node src/deploy-commands.js"
+    "start": "node index.js",
+    "deploy": "node deploy-commands.js"
   },
   "dependencies": {
     "better-sqlite3": "^11.7.0",

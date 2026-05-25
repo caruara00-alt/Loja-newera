@@ -7,40 +7,29 @@ module.exports = {
     .setDescription('Gerencia a blacklist de tickets')
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels)
     .addSubcommand(sub =>
-      sub
-        .setName('add')
-        .setDescription('Adiciona um usuário à blacklist')
-        .addUserOption(opt =>
-          opt.setName('usuario').setDescription('Usuário para bloquear').setRequired(true),
-        )
-        .addStringOption(opt =>
-          opt.setName('motivo').setDescription('Motivo do bloqueio').setRequired(false),
-        ),
+      sub.setName('add').setDescription('Adiciona um usuário à blacklist')
+        .addUserOption(opt => opt.setName('usuario').setDescription('Usuário').setRequired(true))
+        .addStringOption(opt => opt.setName('motivo').setDescription('Motivo').setRequired(false)),
     )
     .addSubcommand(sub =>
-      sub
-        .setName('remove')
-        .setDescription('Remove um usuário da blacklist')
-        .addUserOption(opt =>
-          opt.setName('usuario').setDescription('Usuário para desbloquear').setRequired(true),
-        ),
+      sub.setName('remove').setDescription('Remove um usuário da blacklist')
+        .addUserOption(opt => opt.setName('usuario').setDescription('Usuário').setRequired(true)),
     )
     .addSubcommand(sub =>
-      sub.setName('list').setDescription('Lista todos os usuários na blacklist'),
+      sub.setName('list').setDescription('Lista todos na blacklist'),
     ),
 
   async execute(interaction) {
-    const subcommand = interaction.options.getSubcommand();
+    const sub = interaction.options.getSubcommand();
 
-    if (subcommand === 'add') {
+    if (sub === 'add') {
       const user = interaction.options.getUser('usuario');
       const reason = interaction.options.getString('motivo') || 'Sem motivo';
-
       blacklistQueries.add.run(user.id, reason, interaction.user.id);
 
       await interaction.reply({
         embeds: [{
-          title: '🚫 Usuário Adicionado à Blacklist',
+          title: '🚫 Adicionado à Blacklist',
           color: 0xff0000,
           fields: [
             { name: 'Usuário', value: `<@${user.id}>`, inline: true },
@@ -49,22 +38,17 @@ module.exports = {
           ],
         }],
       });
-    } else if (subcommand === 'remove') {
+    } else if (sub === 'remove') {
       const user = interaction.options.getUser('usuario');
-
       const exists = blacklistQueries.check.get(user.id);
       if (!exists) {
-        return interaction.reply({
-          content: '❌ Este usuário não está na blacklist.',
-          ephemeral: true,
-        });
+        return interaction.reply({ content: '❌ Este usuário não está na blacklist.', ephemeral: true });
       }
-
       blacklistQueries.remove.run(user.id);
 
       await interaction.reply({
         embeds: [{
-          title: '✅ Usuário Removido da Blacklist',
+          title: '✅ Removido da Blacklist',
           color: 0x00ff00,
           fields: [
             { name: 'Usuário', value: `<@${user.id}>`, inline: true },
@@ -72,20 +56,13 @@ module.exports = {
           ],
         }],
       });
-    } else if (subcommand === 'list') {
+    } else if (sub === 'list') {
       const list = blacklistQueries.getAll.all();
-
       if (list.length === 0) {
-        return interaction.reply({
-          content: '✅ A blacklist está vazia.',
-          ephemeral: true,
-        });
+        return interaction.reply({ content: '✅ A blacklist está vazia.', ephemeral: true });
       }
 
-      const entries = list.map(
-        (entry, i) => `**${i + 1}.** <@${entry.user_id}> — ${entry.reason}`,
-      );
-
+      const entries = list.map((e, i) => `**${i + 1}.** <@${e.user_id}> — ${e.reason}`);
       await interaction.reply({
         embeds: [{
           title: '🚫 Blacklist',

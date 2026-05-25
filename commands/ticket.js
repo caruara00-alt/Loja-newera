@@ -13,10 +13,7 @@ module.exports = {
     .setName('ticket')
     .setDescription('Abre um ticket de suporte')
     .addStringOption(option =>
-      option
-        .setName('assunto')
-        .setDescription('Assunto do ticket')
-        .setRequired(false),
+      option.setName('assunto').setDescription('Assunto do ticket').setRequired(false),
     ),
 
   async execute(interaction) {
@@ -72,12 +69,7 @@ module.exports = {
       ],
     });
 
-    ticketQueries.create.run(
-      channel.id,
-      interaction.user.id,
-      interaction.guild.id,
-      subject,
-    );
+    ticketQueries.create.run(channel.id, interaction.user.id, interaction.guild.id, subject);
     statsQueries.log.run('ticket_created', interaction.user.id, interaction.guild.id);
 
     const closeButton = new ActionRowBuilder().addComponents(
@@ -91,8 +83,8 @@ module.exports = {
     await channel.send({
       content: `<@${interaction.user.id}>`,
       embeds: [{
-        title: '🎫 Ticket Aberto',
-        description: `Bem-vindo ao seu ticket! Um membro da equipe irá te atender em breve.`,
+        title: '🎫 Ticket Aberto — REAL COMMUNITY',
+        description: 'Bem-vindo ao seu ticket! Um membro da equipe irá te atender em breve.',
         color: 0x00bfff,
         fields: [
           { name: 'Assunto', value: subject, inline: true },

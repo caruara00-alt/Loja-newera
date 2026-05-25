@@ -11,21 +11,17 @@ module.exports = {
     ),
 
   async execute(interaction) {
-    const client = interaction.options.getUser('cliente');
-    const userId = client ? client.id : interaction.user.id;
+    const cliente = interaction.options.getUser('cliente');
+    const userId = cliente ? cliente.id : interaction.user.id;
 
     statsQueries.log.run('sale', userId, interaction.guild.id);
 
     await interaction.reply({
       embeds: [{
-        title: '💰 Venda Registrada',
+        title: '💰 Venda Registrada!',
         color: 0x00ff00,
         fields: [
-          {
-            name: 'Cliente',
-            value: client ? `<@${client.id}>` : 'Não especificado',
-            inline: true,
-          },
+          { name: 'Cliente', value: cliente ? `<@${cliente.id}>` : 'Não especificado', inline: true },
           { name: 'Registrado por', value: `<@${interaction.user.id}>`, inline: true },
         ],
         timestamp: new Date().toISOString(),

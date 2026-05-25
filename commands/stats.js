@@ -4,7 +4,7 @@ const { statsQueries } = require('../database');
 module.exports = {
   data: new SlashCommandBuilder()
     .setName('stats')
-    .setDescription('Mostra estatísticas de tickets e vendas da semana')
+    .setDescription('Estatísticas de tickets e vendas da semana')
     .setDefaultMemberPermissions(PermissionFlagsBits.ManageChannels),
 
   async execute(interaction) {
@@ -22,7 +22,7 @@ module.exports = {
 
     await interaction.reply({
       embeds: [{
-        title: '📊 Estatísticas da Semana',
+        title: '📊 Estatísticas da Semana — REAL COMMUNITY',
         color: 0x00bfff,
         fields: [
           { name: '🎫 Tickets Abertos', value: `${ticketsCreated}`, inline: true },

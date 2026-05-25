@@ -2,7 +2,7 @@ const discordTranscripts = require('discord-html-transcripts');
 const fs = require('fs');
 const path = require('path');
 
-const transcriptsDir = path.join(__dirname, '..', '..', 'transcripts');
+const transcriptsDir = path.join(__dirname, '..', 'transcripts');
 if (!fs.existsSync(transcriptsDir)) {
   fs.mkdirSync(transcriptsDir, { recursive: true });
 }
@@ -25,7 +25,7 @@ async function generateTranscript(channel, ticket) {
     );
 
     let txtContent = `=== TRANSCRIPT DO TICKET #${ticket.id} ===\n`;
-    txtContent += `Usuário: ${ticket.user_id}\n`;
+    txtContent += `Usuario: ${ticket.user_id}\n`;
     txtContent += `Assunto: ${ticket.subject}\n`;
     txtContent += `Criado em: ${ticket.created_at}\n`;
     txtContent += `${'='.repeat(40)}\n\n`;
@@ -33,10 +33,9 @@ async function generateTranscript(channel, ticket) {
     for (const msg of sorted) {
       const time = msg.createdAt.toLocaleString('pt-BR');
       txtContent += `[${time}] ${msg.author.tag}: ${msg.content}\n`;
-
       if (msg.attachments.size > 0) {
         msg.attachments.forEach(att => {
-          txtContent += `  📎 Anexo: ${att.url}\n`;
+          txtContent += `  Anexo: ${att.url}\n`;
         });
       }
     }
